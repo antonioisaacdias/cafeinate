@@ -2,26 +2,29 @@ import AppKit
 
 final class StatusBarController: NSObject {
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-    private let toggleItem = NSMenuItem(title: "", action: #selector(toggle), keyEquivalent: "")
+    private let fullItem = NSMenuItem(title: "", action: #selector(selectFull), keyEquivalent: "")
+    private let halfItem = NSMenuItem(title: "", action: #selector(selectHalf), keyEquivalent: "")
     private let settingsItem = NSMenuItem(title: "", action: #selector(openSettings), keyEquivalent: ",")
     private let quitItem = NSMenuItem(title: "", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
     private let wakeLock: WakeLock
     private let preferences: Preferences
     private let onOpenSettings: () -> Void
-    private let onToggle: () -> Void
+    private let onSelect: (WakeMode) -> Void
 
-    init(wakeLock: WakeLock, preferences: Preferences, onOpenSettings: @escaping () -> Void, onToggle: @escaping () -> Void) {
+    init(wakeLock: WakeLock, preferences: Preferences, onOpenSettings: @escaping () -> Void, onSelect: @escaping (WakeMode) -> Void) {
         self.wakeLock = wakeLock
         self.preferences = preferences
         self.onOpenSettings = onOpenSettings
-        self.onToggle = onToggle
+        self.onSelect = onSelect
         super.init()
 
-        toggleItem.target = self
+        fullItem.target = self
+        halfItem.target = self
         settingsItem.target = self
 
         let menu = NSMenu()
-        menu.addItem(toggleItem)
+        menu.addItem(fullItem)
+        menu.addItem(halfItem)
         menu.addItem(.separator())
         menu.addItem(settingsItem)
         menu.addItem(quitItem)
@@ -31,17 +34,15 @@ final class StatusBarController: NSObject {
     }
 
     func refresh() {
-        let active = wakeLock.isActive
+        let mode = wakeLock.mode
         let strings = preferences.strings
-        let image = NSImage(
-            systemSymbolName: active ? "cup.and.saucer.fill" : "cup.and.saucer",
-            accessibilityDescription: active ? strings.tooltipActive : strings.tooltipInactive
-        )
-        image?.isTemplate = true
-        statusItem.button?.image = image
-        statusItem.button?.toolTip = active ? strings.tooltipActive : strings.tooltipInactive
-        toggleItem.title = active ? strings.turnOff : strings.turnOn
-        toggleItem.state = active ? .on : .off
+        let description = tooltip(for: mode, strings: strings)
+        statusItem.button?.image = CupIcon.image(for: mode, description: description)
+        statusItem.button?.toolTip = description
+        fullItem.title = strings.keepDisplayOn
+        fullItem.state = mode == .full ? .on : .off
+        halfItem.title = strings.allowDisplaySleep
+        halfItem.state = mode == .half ? .on : .off
         settingsItem.title = strings.settings
         quitItem.title = strings.quit
     }
@@ -50,8 +51,23 @@ final class StatusBarController: NSObject {
         statusItem.isVisible = visible
     }
 
-    @objc private func toggle() {
-        onToggle()
+    private func tooltip(for mode: WakeMode, strings: Strings) -> String {
+        switch mode {
+        case .off:
+            return strings.tooltipInactive
+        case .half:
+            return strings.tooltipHalf
+        case .full:
+            return strings.tooltipFull
+        }
+    }
+
+    @objc private func selectFull() {
+        onSelect(.full)
+    }
+
+    @objc private func selectHalf() {
+        onSelect(.half)
     }
 
     @objc private func openSettings() {

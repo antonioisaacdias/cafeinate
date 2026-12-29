@@ -20,11 +20,12 @@ enum Language: String, CaseIterable {
 }
 
 struct Strings {
-    let turnOn: String
-    let turnOff: String
+    let keepDisplayOn: String
+    let allowDisplaySleep: String
     let settings: String
     let quit: String
-    let tooltipActive: String
+    let tooltipFull: String
+    let tooltipHalf: String
     let tooltipInactive: String
     let settingsTitle: String
     let launchAtLogin: String
@@ -36,11 +37,12 @@ struct Strings {
         switch language {
         case .portuguese:
             return Strings(
-                turnOn: "Ligar",
-                turnOff: "Desligar",
+                keepDisplayOn: "Tela sempre ligada",
+                allowDisplaySleep: "Tela pode apagar",
                 settings: "Configurações…",
                 quit: "Sair",
-                tooltipActive: "Tela sempre ligada",
+                tooltipFull: "Tela sempre ligada",
+                tooltipHalf: "Mac acordado, tela pode apagar",
                 tooltipInactive: "Comportamento normal",
                 settingsTitle: "Configurações",
                 launchAtLogin: "Abrir automaticamente no login",
@@ -50,11 +52,12 @@ struct Strings {
             )
         case .english:
             return Strings(
-                turnOn: "Turn On",
-                turnOff: "Turn Off",
+                keepDisplayOn: "Display stays on",
+                allowDisplaySleep: "Display can sleep",
                 settings: "Settings…",
                 quit: "Quit",
-                tooltipActive: "Display always on",
+                tooltipFull: "Display always on",
+                tooltipHalf: "Mac awake, display can sleep",
                 tooltipInactive: "Normal behavior",
                 settingsTitle: "Settings",
                 launchAtLogin: "Launch at login",

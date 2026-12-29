@@ -15,18 +15,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         if preferences.restoreState && preferences.wasActive {
-            wakeLock.setActive(true)
+            wakeLock.setMode(preferences.lastMode)
         }
         statusBar = StatusBarController(wakeLock: wakeLock, preferences: preferences) { [weak self] in
             self?.settingsWindow.present()
-        } onToggle: { [weak self] in
+        } onSelect: { [weak self] mode in
             guard let self else {
                 return
             }
-            self.setAwake(!self.wakeLock.isActive)
+            self.setMode(mode == self.wakeLock.mode ? .off : mode)
         }
         controlCenter = ControlCenterBridge { [weak self] active in
-            self?.setAwake(active)
+            guard let self else {
+                return
+            }
+            let activeMode = self.wakeLock.isActive ? self.wakeLock.mode : self.preferences.lastMode
+            self.setMode(active ? activeMode : .off)
         }
         controlCenter?.publish(wakeLock.isActive)
 
@@ -46,7 +50,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
-        wakeLock.setActive(false)
+        wakeLock.setMode(.off)
         controlCenter?.publish(false)
     }
 
@@ -56,9 +60,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return launchReason == keyAELaunchedAsLogInItem
     }
 
-    private func setAwake(_ active: Bool) {
-        wakeLock.setActive(active)
+    private func setMode(_ mode: WakeMode) {
+        wakeLock.setMode(mode)
         preferences.wasActive = wakeLock.isActive
+        if wakeLock.isActive {
+            preferences.lastMode = wakeLock.mode
+        }
         statusBar?.refresh()
         controlCenter?.publish(wakeLock.isActive)
     }

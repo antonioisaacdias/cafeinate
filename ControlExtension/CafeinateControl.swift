@@ -18,7 +18,7 @@ struct CafeinateControl: ControlWidget {
             .tint(.white)
         }
         .displayName("Cafeinate")
-        .description("Keep the display awake")
+        .description("Keep your Mac awake")
     }
 
     struct Provider: ControlValueProvider {
@@ -31,7 +31,7 @@ struct CafeinateControl: ControlWidget {
 }
 
 struct SetAwakeIntent: SetValueIntent {
-    static let title: LocalizedStringResource = "Keep display awake"
+    static let title: LocalizedStringResource = "Keep Mac awake"
 
     @Parameter(title: "Awake")
     var value: Bool
