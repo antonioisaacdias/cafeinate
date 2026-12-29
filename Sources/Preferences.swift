@@ -5,6 +5,7 @@ final class Preferences {
     private enum Keys {
         static let restoreState = "restoreState"
         static let wasActive = "wasActive"
+        static let lastMode = "lastMode"
         static let language = "language"
         static let hideWhenInControlCenter = "hideWhenInControlCenter"
     }
@@ -33,6 +34,11 @@ final class Preferences {
     var wasActive: Bool {
         get { defaults.bool(forKey: Keys.wasActive) }
         set { defaults.set(newValue, forKey: Keys.wasActive) }
+    }
+
+    var lastMode: WakeMode {
+        get { defaults.string(forKey: Keys.lastMode).flatMap(WakeMode.init(rawValue:)) ?? .full }
+        set { defaults.set(newValue.rawValue, forKey: Keys.lastMode) }
     }
 
     var launchAtLogin: Bool {

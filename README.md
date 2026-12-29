@@ -17,16 +17,19 @@ Requires macOS 13 or later (Apple Silicon or Intel).
 
 Click the cup icon in the menu bar:
 
-- **Turn On / Turn Off** — keeps the display awake while active (filled cup).
+- **Display stays on** — keeps the display awake (filled cup).
+- **Display can sleep** — keeps the Mac awake but lets the display turn off (half-filled cup). macOS may ask for your password when you return, depending on your Lock Screen settings.
+- Click the active option again to turn it off.
 - **Settings…**
   - **Launch at login**
   - **Keep last state after restart** — if it was on, it comes back on after a restart.
   - **Hide from menu bar when added to Control Center** (macOS 26+)
+  - **When on** — which of the two modes the Control Center toggle turns on. Switches right away if Cafeinate is already on.
   - **Language** — English or Português (Brasil). Defaults to the system language.
 
 ### Control Center (macOS 26+)
 
-Open **Control Center → Edit Controls**, search for **Cafeinate** and add it. The toggle stays in sync with the menu bar icon, which hides itself while the control is in Control Center.
+Open **Control Center → Edit Controls**, search for **Cafeinate** and add it. Turning it on uses the last mode you picked. The toggle stays in sync with the menu bar icon, which hides itself while the control is in Control Center.
 If the icon is hidden, open Cafeinate again from Spotlight or Applications to reach Settings.
 
 ## Build
