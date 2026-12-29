@@ -11,6 +11,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         self?.statusBar?.refresh()
     } onIconVisibilityChange: { [weak self] in
         self?.updateIconVisibility()
+    } onModeChange: { [weak self] mode in
+        guard let self else {
+            return
+        }
+        self.preferences.lastMode = mode
+        if self.wakeLock.isActive {
+            self.setMode(mode)
+        }
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -68,6 +76,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         statusBar?.refresh()
         controlCenter?.publish(wakeLock.isActive)
+        settingsWindow.syncControls()
     }
 
     private func updateIconVisibility() {

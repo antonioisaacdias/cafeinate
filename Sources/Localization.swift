@@ -31,6 +31,7 @@ struct Strings {
     let launchAtLogin: String
     let restoreState: String
     let hideWhenInControlCenter: String
+    let modeWhenOn: String
     let language: String
 
     static func of(_ language: Language) -> Strings {
@@ -48,6 +49,7 @@ struct Strings {
                 launchAtLogin: "Abrir automaticamente no login",
                 restoreState: "Manter o último estado ao reiniciar",
                 hideWhenInControlCenter: "Esconder da barra quando estiver na Central de Controle",
+                modeWhenOn: "Ao ligar:",
                 language: "Idioma:"
             )
         case .english:
@@ -63,6 +65,7 @@ struct Strings {
                 launchAtLogin: "Launch at login",
                 restoreState: "Keep last state after restart",
                 hideWhenInControlCenter: "Hide from menu bar when added to Control Center",
+                modeWhenOn: "When on:",
                 language: "Language:"
             )
         }

@@ -24,6 +24,7 @@ Click the cup icon in the menu bar:
   - **Launch at login**
   - **Keep last state after restart** — if it was on, it comes back on after a restart.
   - **Hide from menu bar when added to Control Center** (macOS 26+)
+  - **When on** — which of the two modes the Control Center toggle turns on. Switches right away if Cafeinate is already on.
   - **Language** — English or Português (Brasil). Defaults to the system language.
 
 ### Control Center (macOS 26+)
