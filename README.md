@@ -46,3 +46,5 @@ Produces `Cafeinate.dmg`.
 
 [PolyForm Noncommercial 1.0.0](LICENSE.md) — free to use, study, modify and redistribute
 for noncommercial purposes. Selling or commercial use is not permitted.
+
+Copyright © 2026 DIAS LABS SERVICOS DE TI LTDA (CNPJ 65.673.716/0001-03).
